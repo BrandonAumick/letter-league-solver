@@ -187,8 +187,10 @@ h2 { margin: 0; font: 600 15px var(--display); letter-spacing: -.2px; }
 .remove-word-button:disabled { opacity: .55; cursor: wait; }
 .secondary-words { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; padding: 0 8px 9px 59px; }
 .secondary-label { color: #858b91; font: 7px var(--mono); letter-spacing: .5px; }
-.secondary-word { display: inline-flex; align-items: center; gap: 3px; min-height: 21px; padding: 2px 3px 2px 6px; border: 1px solid #414448; border-radius: 5px; background: #292c30; color: #c8cbd0; font: 8px var(--mono); }
-.secondary-score { display: block; margin-top: 2px; color: #92999f; font: 7px var(--mono); }
+.secondary-word { display: inline-flex; align-items: center; gap: 5px; min-height: 31px; padding: 4px 5px 4px 7px; border: 1px solid #414448; border-radius: 6px; background: #292c30; color: #c8cbd0; font: 8px var(--mono); }
+.secondary-word > span:first-child { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; line-height: 1; }
+.secondary-score { display: block; margin-top: 0; color: #92999f; font: 7px/1 var(--mono); white-space: nowrap; }
+.secondary-remove { flex: none; }
 .remove-word-button.secondary-remove { width: 15px; height: 15px; border: 0; background: transparent; color: #959ba1; font: 15px/1 var(--body); }
 .remove-word-button.secondary-remove:hover:not(:disabled) { border: 0; background: #513637; color: #ffb1a8; }
 .move-word { font: 600 15px var(--display); letter-spacing: 1.3px; color: #e6ece6; }

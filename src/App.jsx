@@ -133,7 +133,7 @@ function moveDescription(move) {
   const low = move.direction === "across" ? Math.min(...xs) : Math.min(...ys);
   const high = move.direction === "across" ? Math.max(...xs) : Math.max(...ys);
   const axis = move.direction === "across" ? "row" : "column";
-  return `${move.direction} Â· ${axis} ${move.direction === "across" ? move.y : move.x} Â· ${low} to ${high} Â· ${move.newTiles.length} tile${move.newTiles.length === 1 ? "" : "s"}`;
+  return `${move.direction} · ${axis} ${move.direction === "across" ? move.y : move.x} · ${low} to ${high} · ${move.newTiles.length} tile${move.newTiles.length === 1 ? "" : "s"}`;
 }
 
 export default function App() {
@@ -203,7 +203,7 @@ export default function App() {
         const migrateLocal = IS_DEV && Object.keys(sharedPremiums).length === 0 && Object.keys(localPremiums).length > 0;
         setCustomPremiums(migrateLocal ? localPremiums : sharedPremiums);
         setLayoutSourceLoaded(true);
-        if (migrateLocal) setLayoutNotice("Loaded this browserâ€™s saved multiplier edits for sharing.");
+        if (migrateLocal) setLayoutNotice("Loaded this browser’s saved multiplier edits for sharing.");
         setLayoutLoaded(true);
       })
       .catch(() => {
@@ -513,25 +513,25 @@ export default function App() {
           <section className="board-panel panel">
             <div className="panel-heading board-heading">
               <div className="heading-title"><span className="step-number">01</span><div><h2>Game board</h2><p>{showMultiplierEditor ? "Choose a bonus, then click a square to update the layout." : "Click a square and type its letter. Click a tile to replace it."}</p></div></div>
-              <div className="board-actions"><button id="load-example" className="text-button" onClick={loadExample}>Try example</button>{IS_DEV && <button className={`text-button multiplier-toggle ${multiplierEdit ? "active" : ""}`} aria-pressed={multiplierEdit} disabled={!layoutLoaded} onClick={toggleMultiplierEdit}>{multiplierEdit ? "Done editing" : "Edit multipliers"}</button>}<button id="clear-board" className="text-button" onClick={() => { setBoard({}); setSelected(null); clearSuggestions(); }}>Clear board <span aria-hidden="true">â†º</span></button></div>
+              <div className="board-actions"><button id="load-example" className="text-button" onClick={loadExample}>Try example</button>{IS_DEV && <button className={`text-button multiplier-toggle ${multiplierEdit ? "active" : ""}`} aria-pressed={multiplierEdit} disabled={!layoutLoaded} onClick={toggleMultiplierEdit}>{multiplierEdit ? "Done editing" : "Edit multipliers"}</button>}<button id="clear-board" className="text-button" onClick={() => { setBoard({}); setSelected(null); clearSuggestions(); }}>Clear board <span aria-hidden="true">↺</span></button></div>
             </div>
 
             <div className="board-toolbar">
-              <div className="board-key"><span className="keyboard-hint">{showMultiplierEditor ? "âœ³" : "âŒ–"}</span><span><b>{showMultiplierEditor ? "Multiplier layout editor" : selectedCoordinates ? coordLabel(selectedCoordinates[0], selectedCoordinates[1]) : "No square selected"}</b><small>{showMultiplierEditor ? layoutSaveState === "loading" ? "Loading shared board layoutâ€¦" : layoutSaveState === "saving" ? "Saving layout to the projectâ€¦" : layoutSaveState === "saved" ? "Saved to the project for sharing." : layoutNotice : selectedTile ? "Type a letter to replace it Â· Backspace clears" : "Click a square, then type its letter"}</small></span></div>
+              <div className="board-key"><span className="keyboard-hint">{showMultiplierEditor ? "✳" : "⌖"}</span><span><b>{showMultiplierEditor ? "Multiplier layout editor" : selectedCoordinates ? coordLabel(selectedCoordinates[0], selectedCoordinates[1]) : "No square selected"}</b><small>{showMultiplierEditor ? layoutSaveState === "loading" ? "Loading shared board layout…" : layoutSaveState === "saving" ? "Saving layout to the project…" : layoutSaveState === "saved" ? "Saved to the project for sharing." : layoutNotice : selectedTile ? "Type a letter to replace it · Backspace clears" : "Click a square, then type its letter"}</small></span></div>
               {!showMultiplierEditor && <div className="tile-editor">
                 <label htmlFor="tile-letter">TILE</label>
-                <input id="tile-letter" type="text" maxLength="1" autoComplete="off" spellCheck="false" aria-label="Letter for selected square" placeholder="â€”" value={entryLetter} onChange={(event) => updateEntryLetter(event.target.value)} />
+                <input id="tile-letter" type="text" maxLength="1" autoComplete="off" spellCheck="false" aria-label="Letter for selected square" placeholder="—" value={entryLetter} onChange={(event) => updateEntryLetter(event.target.value)} />
                 <button className={`blank-toggle ${entryBlank ? "active" : ""}`} title="Mark this tile as a blank worth zero points" aria-pressed={entryBlank} onClick={() => updateEntryBlank(!entryBlank)}>?</button>
                 <label htmlFor="tile-value" className="value-label">PTS</label>
                 <input id="tile-value" className="value-input" type="number" min="0" max="99999" value={entryValue} aria-label="Current points for selected board tile" disabled={mode !== "wild" || !selectedTile || !entryLetter} onChange={(event) => setTileValue(event.target.value)} />
                 {IS_DEV && <><label htmlFor="tile-bonus">BONUS</label><select id="tile-bonus" className="tile-bonus-input" value={entryBonus} aria-label="Visible bonus color for selected board tile" disabled={!selectedTile} onChange={(event) => setTileBonus(event.target.value)}><option value="">None</option><option value="2l">2L</option><option value="3l">3L</option><option value="2w">2W</option><option value="3w">3W</option></select></>}
-                <button className="remove-button" title="Remove selected tile" aria-label="Remove selected tile" onClick={removeSelected}>Ã—</button>
+                <button className="remove-button" title="Remove selected tile" aria-label="Remove selected tile" onClick={removeSelected}>×</button>
               </div>}
             </div>
 
             {showMultiplierEditor && <div className="multiplier-editbar">
               <label className="multiplier-picker"><span>SET SQUARE TO</span><select value={multiplierValue} onChange={(event) => setMultiplierValue(event.target.value)}>
-                <option value="none">Open Â· no multiplier</option><option value="2l">2L Â· double letter</option><option value="3l">3L Â· triple letter</option><option value="2w">2W Â· double word</option><option value="3w">3W Â· triple word</option>
+                <option value="none">Open · no multiplier</option><option value="2l">2L · double letter</option><option value="3l">3L · triple letter</option><option value="2w">2W · double word</option><option value="3w">3W · triple word</option>
               </select></label>
               <label className="mirror-control"><input type="checkbox" checked={mirrorMultiplierEdits} onChange={(event) => setMirrorMultiplierEdits(event.target.checked)} /><span>Mirror across center</span></label>
               <button className="reset-layout-button" onClick={resetCustomPremiums}>Reset custom edits</button>
@@ -548,9 +548,9 @@ export default function App() {
                 })}
               </div>
             </div>
-            <div className="board-footer"><span className="expansion-note"><span className="expand-icon">â†—</span> Board grows beyond its edges Â· drag or scroll to pan</span><span className="coords-note">CENTER <b>0 Â· 0</b></span></div>
+            <div className="board-footer"><span className="expansion-note"><span className="expand-icon">↗</span> Board grows beyond its edges · drag or scroll to pan</span><span className="coords-note">CENTER <b>0 · 0</b></span></div>
             <div className="legend" aria-label="Board multiplier legend">
-              <span><i className="legend-chip triple-word">3W</i> Triple word</span><span><i className="legend-chip double-word">2W</i> Double word</span><span><i className="legend-chip triple-letter">3L</i> Triple letter</span><span><i className="legend-chip double-letter">2L</i> Double letter</span><span><i className="legend-chip normal-cell">Â·</i> Open</span>
+              <span><i className="legend-chip triple-word">3W</i> Triple word</span><span><i className="legend-chip double-word">2W</i> Double word</span><span><i className="legend-chip triple-letter">3L</i> Triple letter</span><span><i className="legend-chip double-letter">2L</i> Double letter</span><span><i className="legend-chip normal-cell">·</i> Open</span>
             </div>
           </section>
 
@@ -559,9 +559,9 @@ export default function App() {
               <div className="panel-heading compact-heading"><div className="heading-title"><span className="step-number">02</span><div><h2>Your rack</h2><p>Letters available this turn</p></div></div><span className="rack-count">{rackLetters.length} / 7</span></div>
               <div className="rack-input-wrap"><input type="text" value={rack} maxLength={14} autoComplete="off" spellCheck="false" aria-label="Letters on your rack" placeholder="e.g. A E R T S O ?" onChange={(event) => { setRack(event.target.value.toUpperCase().replace(/[^A-Z?]/g, "").slice(0, 7)); clearSuggestions(); }} /><span className="rack-shortcut">?</span></div>
               <div className="rack-tiles" aria-label="Rack letters">{rackLetters.map((letter, index) => <div className={`rack-tile ${letter === "?" ? "blank" : ""}`} key={`${letter}-${index}`}>{letter === "?" ? "?" : letter.toUpperCase()}<small>{LETTER_POINTS[letter]}</small></div>)}</div>
-              <div className="rack-help"><span className="blank-symbol">?</span> = blank tile <span className="rack-help-point">Â· 0 pts</span></div>
-              <button id="find-moves" className="primary-button" disabled={dictionaryState !== "ready" || !rackLetters.length || searching} onClick={runSearch}><span className="sparkle">âœ³</span>{searching ? "Finding movesâ€¦" : "Find best moves"}<span className="button-arrow">â†—</span></button>
-              <div className={`dictionary-status ${dictionaryNotice ? (dictionaryNotice.includes("removed from") ? "ready" : "error") : dictionaryState === "ready" ? "ready" : dictionaryState === "error" ? "error" : ""}`}><span className="status-dot" /><span>{dictionaryNotice || (dictionaryState === "ready" ? `${dictionary.length.toLocaleString()} words ready` : dictionaryState === "error" ? "Could not load words.txt â€” run npm run dev" : "Loading dictionaryâ€¦")}</span></div>
+              <div className="rack-help"><span className="blank-symbol">?</span> = blank tile <span className="rack-help-point">· 0 pts</span></div>
+              <button id="find-moves" className="primary-button" disabled={dictionaryState !== "ready" || !rackLetters.length || searching} onClick={runSearch}><span className="sparkle">✳</span>{searching ? "Finding moves…" : "Find best moves"}<span className="button-arrow">↗</span></button>
+              <div className={`dictionary-status ${dictionaryNotice ? (dictionaryNotice.includes("removed from") ? "ready" : "error") : dictionaryState === "ready" ? "ready" : dictionaryState === "error" ? "error" : ""}`}><span className="status-dot" /><span>{dictionaryNotice || (dictionaryState === "ready" ? `${dictionary.length.toLocaleString()} words ready` : dictionaryState === "error" ? "Could not load words.txt — run npm run dev" : "Loading dictionary…")}</span></div>
               {IS_DEV && <form className="word-remove-form" onSubmit={(event) => { event.preventDefault(); removeWord(wordToRemove); }}>
                 <label htmlFor="remove-word-input">Remove a word manually</label>
                 <div className="word-remove-controls"><input id="remove-word-input" type="text" maxLength={15} autoComplete="off" spellCheck="false" placeholder="Type a word" value={wordToRemove} onChange={(event) => setWordToRemove(event.target.value.toUpperCase().replace(/[^A-Z]/g, ""))} /><button type="submit" disabled={Boolean(removingWord)}>Remove</button></div>
@@ -569,34 +569,34 @@ export default function App() {
             </section>
 
             <section className="results-panel panel">
-              <div className="results-head"><div><div className="results-overline">YOUR TOP PLAYS</div><h2>Moves <span id="result-total">{result ? `Â· ${result.valid}` : "â€”"}</span></h2></div><button className="sort-button" aria-label="Reverse score ordering" onClick={() => setAscending(!ascending)}>SCORE <span>{ascending ? "â†‘" : "â†“"}</span></button></div>
+              <div className="results-head"><div><div className="results-overline">YOUR TOP PLAYS</div><h2>Moves <span id="result-total">{result ? `· ${result.valid}` : "—"}</span></h2></div><button className="sort-button" aria-label="Reverse score ordering" onClick={() => setAscending(!ascending)}>SCORE <span>{ascending ? "↑" : "↓"}</span></button></div>
               <div className="results-list">
                 {!result ? <div className="empty-results"><div className="empty-glyph"><span>W</span><i>+</i></div><b>Your next move starts here</b><p>Set up the board and your rack, then tap <strong>Find best moves</strong>.</p></div> : sortedMoves.length ? sortedMoves.map((move, index) => <div className={`move-row-wrap ${IS_DEV ? "with-remove" : ""} ${activeMove === move ? "active" : ""}`} key={`${move.direction}-${move.x}-${move.y}-${move.word}`}>
                   <div className="move-row-content">
                     <button type="button" className="move-row" onClick={() => { setActiveMove(move); setSelected(null); }}>
                       <span className="move-rank">{String(index + 1).padStart(2, "0")}</span><span className="move-main"><span className="move-word">{move.word.toUpperCase()}</span><span className="move-detail">{moveDescription(move)}</span>{move.allTilesBonus > 0 && <span className="move-bonus-label">+{move.allTilesBonus} 7-TILE BONUS{move.newTiles.some((tile) => tile.blank) ? " (BLANK)" : ""}</span>}</span><span className="move-score">{move.score}<small>PTS</small></span>
                     </button>
-                    {move.secondaryWords?.length > 0 && <div className="secondary-words"><span className="secondary-label">ALSO</span>{move.secondaryWords.map((word) => { const wordScore = move.wordScores?.find((item) => item.word.toLowerCase() === word.toLowerCase())?.score; return <span className="secondary-word" key={word}><span>{word.toUpperCase()}<small className="secondary-score">{Math.round(wordScore || 0)} PTS</small></span>{IS_DEV && <button type="button" className="remove-word-button secondary-remove" aria-label={`Remove secondary word ${word.toUpperCase()} from global word list`} title={`Permanently remove ${word.toUpperCase()} from the global word list`} disabled={Boolean(removingWord)} onClick={() => removeWord(word)}>{removingWord === word ? "â€¦" : "Ã—"}</button>}</span>; })}</div>}
+                    {move.secondaryWords?.length > 0 && <div className="secondary-words"><span className="secondary-label">ALSO</span>{move.secondaryWords.map((word) => { const wordScore = move.wordScores?.find((item) => item.word.toLowerCase() === word.toLowerCase())?.score; return <span className="secondary-word" key={word}><span>{word.toUpperCase()}<small className="secondary-score">{Math.round(wordScore || 0)} PTS</small></span>{IS_DEV && <button type="button" className="remove-word-button secondary-remove" aria-label={`Remove secondary word ${word.toUpperCase()} from global word list`} title={`Permanently remove ${word.toUpperCase()} from the global word list`} disabled={Boolean(removingWord)} onClick={() => removeWord(word)}>{removingWord === word ? "…" : "×"}</button>}</span>; })}</div>}
                   </div>
-                  {IS_DEV && <button type="button" className="remove-word-button" aria-label={`Remove ${move.word.toUpperCase()} from global word list`} title={`Permanently remove ${move.word.toUpperCase()} from the global word list`} disabled={Boolean(removingWord)} onClick={() => removeWord(move.word)}>{removingWord === move.word ? "â€¦" : "Ã—"}</button>}
-                </div>) : <div className="empty-results no-moves"><div className="empty-glyph"><span>â€”</span></div><b>No valid plays found</b><p>Check the board letters and rack, then try again.</p></div>}
+                  {IS_DEV && <button type="button" className="remove-word-button" aria-label={`Remove ${move.word.toUpperCase()} from global word list`} title={`Permanently remove ${move.word.toUpperCase()} from the global word list`} disabled={Boolean(removingWord)} onClick={() => removeWord(move.word)}>{removingWord === move.word ? "…" : "×"}</button>}
+                </div>) : <div className="empty-results no-moves"><div className="empty-glyph"><span>—</span></div><b>No valid plays found</b><p>Check the board letters and rack, then try again.</p></div>}
               </div>
-              {result && <button className="apply-move" disabled={!activeMove} onClick={applyMove}>Apply selected move <span>â†—</span></button>}
-              <div className="results-foot"><span>WORDS CHECKED</span><b>{result ? result.checked.toLocaleString() : "â€”"}</b><span className="results-foot-divider" /><span>VALID PLAYS</span><b>{result ? result.valid.toLocaleString() : "â€”"}</b></div>
+              {result && <button className="apply-move" disabled={!activeMove} onClick={applyMove}>Apply selected move <span>↗</span></button>}
+              <div className="results-foot"><span>WORDS CHECKED</span><b>{result ? result.checked.toLocaleString() : "—"}</b><span className="results-foot-divider" /><span>VALID PLAYS</span><b>{result ? result.valid.toLocaleString() : "—"}</b></div>
             </section>
 
-            <section className="value-card panel"><div className="value-card-top"><div><span className="results-overline">LETTER VALUES</span><h3>Tile points</h3></div><span className="value-icon">Aa</span></div><TileValues /><p className="value-note">Classic values Â· board boosts apply when you place a move.</p></section>
+            <section className="value-card panel"><div className="value-card-top"><div><span className="results-overline">LETTER VALUES</span><h3>Tile points</h3></div><span className="value-icon">Aa</span></div><TileValues /><p className="value-note">Classic values · board boosts apply when you place a move.</p></section>
           </aside>
         </div>
       </main>
-      <footer className="page-footer"><span>LETTER LEAGUE MOVE FINDER</span><span>Dictionary lookups run on this device.</span><a href="https://support-apps.discord.com/hc/en-us/articles/26502196674583-Letter-League-FAQ" target="_blank" rel="noreferrer">How Letter League scoring works â†—</a></footer>
+      <footer className="page-footer"><span>LETTER LEAGUE MOVE FINDER</span><span>Dictionary lookups run on this device.</span><a href="https://support-apps.discord.com/hc/en-us/articles/26502196674583-Letter-League-FAQ" target="_blank" rel="noreferrer">How Letter League scoring works ↗</a></footer>
 
       <dialog ref={helpDialog} className="help-dialog">
-        <form method="dialog"><button className="dialog-close" aria-label="Close help">Ã—</button></form>
+        <form method="dialog"><button className="dialog-close" aria-label="Close help">×</button></form>
         <div className="eyebrow"><span className="eyebrow-line" /> QUICK START</div><h2>Set up your turn</h2>
         <ol><li><b>Enter the board.</b> Click a square, then type its letter. Press Backspace or Delete to clear the selected tile; the toolbar editor also works.</li><li><b>Enter your rack.</b> Type up to seven letters. Use <code>?</code> for a blank.</li><li><b>Choose Classic or Wild</b> and find moves. Suggestions show the word, score and placement coordinates.</li></ol>
-        <p>The board begins with Letter League's 27Ã—19 opening layout and expands with neutral squares. Use <b>Edit multipliers</b> to correct a square; mirrored edits save automatically and affect move scores.</p>
-        <p>Remove a word that is not accepted in game with the <b>Ã—</b> beside the suggested word or any secondary word, or enter it in the manual removal field. Removed words are taken out of the global list and excluded from future searches.</p>
+        <p>The board begins with Letter League's 27×19 opening layout and expands with neutral squares. Use <b>Edit multipliers</b> to correct a square; mirrored edits save automatically and affect move scores.</p>
+        <p>Remove a word that is not accepted in game with the <b>×</b> beside the suggested word or any secondary word, or enter it in the manual removal field. Removed words are taken out of the global list and excluded from future searches.</p>
         <form method="dialog"><button className="primary-button dialog-done">Got it</button></form>
       </dialog>
     </div>
